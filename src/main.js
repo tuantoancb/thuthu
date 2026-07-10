@@ -25,8 +25,7 @@ function render() {
   exportBtn.disabled = !value.trim();
   if (!value.trim()) { preview.className = 'preview empty'; preview.innerHTML = '<div class="empty-icon">✦</div><p>Nội dung của bạn sẽ hiện ở đây</p><small>Công thức LaTeX được đánh dấu để dễ kiểm tra</small>'; return; }
   preview.className = 'preview';
-  preview.innerHTML = value.split(/\n\n+/).map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`).join('');
-  if (window.renderMathInElement) window.renderMathInElement(preview, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, strict: 'ignore' });
+  preview.innerHTML = value.split(/\n\n+/).map(paragraph => `<p>${escapeHtml(paragraph).replace(/\$([^$\n]+)\$/g, '<mark>$1</mark>').replace(/\n/g, '<br>')}</p>`).join('');
 }
 
 source.addEventListener('input', render);
@@ -40,7 +39,7 @@ exportBtn.addEventListener('click', () => {
     block.split(/(\$[^$\n]+\$)/g).forEach(part => {
       if (!part) return;
       const isFormula = /^\$[^$\n]+\$$/.test(part);
-      runs.push(new TextRun({ text: part, break: part.includes('\n') ? 1 : undefined, color: isFormula ? 'C65D3C' : '222222', shading: isFormula ? { fill: 'FFF1E9' } : undefined }));
+      runs.push(new TextRun({ text: isFormula ? part.slice(1, -1) : part, break: part.includes('\n') ? 1 : undefined, italics: isFormula, color: isFormula ? 'C65D3C' : '222222', shading: isFormula ? { fill: 'FFF1E9' } : undefined }));
     });
     return new Paragraph({ children: runs, spacing: { after: 180 } });
   });
