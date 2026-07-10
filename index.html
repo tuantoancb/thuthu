@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Chuyển nội dung AI có công thức LaTeX sang Word cho giáo viên." />
+    <title>AI → Word | Công cụ cho giáo viên</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="brand"><span class="brand-mark">W</span> AI → Word</div>
+        <span class="free">MIỄN PHÍ</span>
+        <h1>Biến nội dung từ AI<br /><em>thành tài liệu Word</em></h1>
+        <p>Dành cho giáo viên soạn giáo án, đề kiểm tra và lời giải có công thức Toán.</p>
+        <div class="trust"><span>✓ Không cần đăng nhập</span><span>✓ Xử lý ngay trên máy bạn</span><span>✓ Tải xuống trong vài giây</span></div>
+      </section>
+
+      <section class="converter" aria-label="Chuyển nội dung sang Word">
+        <div class="panel input-panel">
+          <div class="panel-head"><div><span class="step">BƯỚC 1</span><h2>Dán nội dung từ AI</h2></div><button id="sampleBtn" class="text-btn" type="button">Dùng mẫu</button></div>
+          <textarea id="source" spellcheck="false" placeholder="Dán nội dung từ ChatGPT hoặc Gemini vào đây…\n\nMẹo: hãy yêu cầu AI đặt công thức trong dấu $...$\nVí dụ: Nghiệm của phương trình là $x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}$."></textarea>
+          <div class="input-footer"><span id="wordCount">0 từ</span><span>Hỗ trợ LaTeX: <code>$...$</code></span></div>
+        </div>
+
+        <div class="arrow" aria-hidden="true">→</div>
+
+        <div class="panel preview-panel">
+          <div class="panel-head"><div><span class="step coral">BƯỚC 2</span><h2>Xem trước</h2></div><span class="formula-count" id="formulaCount">0 công thức</span></div>
+          <div id="preview" class="preview empty"><div class="empty-icon">✦</div><p>Nội dung của bạn sẽ hiện ở đây</p><small>Công thức LaTeX được đánh dấu để dễ kiểm tra</small></div>
+          <div class="legend"><span><i class="swatch"></i> Công thức LaTeX</span><span>Giữ nguyên định dạng đoạn văn</span></div>
+        </div>
+      </section>
+
+      <section class="export-card">
+        <div><span class="step amber">BƯỚC 3</span><h2>Tải file Word của bạn</h2><p>File .docx sẽ giữ nội dung và đánh dấu công thức để chuyển tiếp bằng MathType.</p></div>
+        <button id="exportBtn" class="export-btn" type="button" disabled><span>↓</span> Tải file Word (.docx)</button>
+      </section>
+
+      <section class="guide">
+        <div><span class="guide-num">1</span><h3>Yêu cầu AI dùng LaTeX</h3><p>Ví dụ: “Viết công thức bọc trong dấu $...$”.</p></div>
+        <div><span class="guide-num">2</span><h3>Dán và tải Word</h3><p>Kiểm tra nội dung, sau đó tải tệp .docx.</p></div>
+        <div><span class="guide-num">3</span><h3>Chuyển bằng MathType</h3><p>Mở Word → MathType → Convert Equations.</p></div>
+      </section>
+    </main>
+    <footer>AI → Word · Công cụ nhỏ giúp thầy cô tiết kiệm thời gian soạn bài</footer>
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+    <script src="https://unpkg.com/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

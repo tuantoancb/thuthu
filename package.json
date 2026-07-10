@@ -1,0 +1,7 @@
+{
+  "name": "ai-to-word-giao-vien",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "devDependencies": { "vite": "^5.4.0" }
+}
